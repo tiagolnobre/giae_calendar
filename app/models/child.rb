@@ -41,6 +41,14 @@ class Child < ApplicationRecord
     meal_tickets_for_month(now.month, now.year)
   end
 
+  def meal_tickets_for_week(date)
+    meal_tickets.where(date: week_range(date)).order(:date)
+  end
+
+  def meal_details_for_week(date)
+    meal_details.where(date: week_range(date)).order(:date, :period)
+  end
+
   # Check if a refresh is currently in progress for this child
   def refresh_in_progress?
     Rails.cache.exist?("refresh_meal_tickets_#{id}") ||
@@ -48,6 +56,10 @@ class Child < ApplicationRecord
   end
 
   private
+
+  def week_range(date)
+    date.beginning_of_week(:monday)..date.end_of_week(:monday)
+  end
 
   def set_default_school_code
     self.giae_school_code = DEFAULT_SCHOOL_CODE if giae_school_code.blank?

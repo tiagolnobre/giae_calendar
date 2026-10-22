@@ -37,4 +37,12 @@ Rails.application.routes.draw do
 
   get "/avaliacoes", to: "avaliacoes#index", as: :avaliacoes
   post "/avaliacoes/refresh", to: "avaliacoes#refresh", as: :refresh_avaliacoes
+
+  namespace :api do
+    post "/token", to: "tokens#create", as: :token
+    delete "/token", to: "tokens#destroy"
+
+    get "/meals/week", to: "meals#week", as: :meals_week
+    get "/children/week_status", to: "children#week_status", as: :children_week_status
+  end
 end

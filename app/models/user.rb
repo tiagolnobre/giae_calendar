@@ -42,6 +42,32 @@ class User < ApplicationRecord
     true
   end
 
+  # API tokens for native clients (iOS). The plaintext token is shown once
+  # at generation; only a SHA256 digest is stored, so a DB leak does not
+  # expose usable credentials. Generating a new one rotates (invalidates
+  # the previous token for the user).
+  API_TOKEN_PREFIX = "gcae_"
+
+  def generate_api_token!
+    token = "#{API_TOKEN_PREFIX}#{SecureRandom.urlsafe_base64(32)}"
+    update!(api_token_digest: self.class.hash_api_token(token))
+    token
+  end
+
+  def clear_api_token!
+    update!(api_token_digest: nil)
+  end
+
+  def self.authenticate_api_token(token)
+    return nil if token.blank?
+
+    find_by(api_token_digest: hash_api_token(token))
+  end
+
+  def self.hash_api_token(token)
+    Digest::SHA256.hexdigest(token)
+  end
+
   def unread_notifications
     notifications.unread.chronological
   end
