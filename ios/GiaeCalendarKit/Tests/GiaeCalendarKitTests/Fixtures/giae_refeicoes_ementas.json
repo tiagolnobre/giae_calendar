@@ -1,0 +1,34 @@
+{
+  "refeicoes": [
+    {
+      "data": "2026-09-28",
+      "descricaoperiodo": "Almoço",
+      "descricaoprato": "Carne de porco estufada com arroz",
+      "sopa": "Creme de legumes",
+      "prato": "Carne de porco estufada com arroz agulha",
+      "vegetais": "Salada verde",
+      "sobremesa": "Fruta do dia",
+      "pao": "Pão de mistura"
+    },
+    {
+      "data": "2026-09-28",
+      "descricaoperiodo": "Almoço",
+      "descricaoprato": "Prato vegetariano de grão",
+      "sopa": "Creme de legumes",
+      "prato": "Prato vegetariano de grão com legumes",
+      "vegetais": "Brocolos",
+      "sobremesa": "Fruta do dia",
+      "pao": "Pão de mistura"
+    },
+    {
+      "data": "2026-09-29",
+      "descricaoperiodo": "Jantar",
+      "descricaoprato": "Filete de pescada com batata",
+      "sopa": "Sopa de peixe",
+      "prato": "Filete de pescada com batata frita",
+      "vegetais": "Cenoura e ervilhas",
+      "sobremesa": "Gelatina",
+      "pao": "Pão de mistura"
+    }
+  ]
+}

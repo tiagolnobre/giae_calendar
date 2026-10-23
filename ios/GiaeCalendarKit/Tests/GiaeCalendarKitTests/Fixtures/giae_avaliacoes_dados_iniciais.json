@@ -1,0 +1,21 @@
+{
+  "tiposavaliacoes": "[{\"idtipoavaliacao\": 1, \"descricao\": \"1.a Avaliacao\", \"sigla\": \"1AV\", \"datainicio\": \"2025-09-15\"}, {\"idtipoavaliacao\": 2, \"descricao\": \"2.a Avaliacao\", \"sigla\": \"2AV\", \"datainicio\": \"2025-11-10\"}, {\"idtipoavaliacao\": 3, \"descricao\": \"3.a Avaliacao\", \"sigla\": \"3AV\", \"datainicio\": \"2026-02-02\"}]",
+  "disciplinas": [
+    {"idmatriculadisciplina": 101, "iddisciplina": 11, "sigla": "MAT", "descricao": "Matematica", "ordem": 1},
+    {"idmatriculadisciplina": 102, "iddisciplina": 12, "sigla": "PORT", "descricao": "Portugues", "ordem": 2},
+    {"idmatriculadisciplina": 103, "iddisciplina": 13, "sigla": "ING", "descricao": "Ingles", "ordem": 3},
+    {"idmatriculadisciplina": 104, "iddisciplina": 14, "descricao": "Educacao Fisica", "ordem": 4}
+  ],
+  "avaliacoesnc": [
+    {"idavaliacao": 9001, "idmatriculadisciplina": 101, "idtipoavaliacao": 1, "data": "2025-10-03", "avaliacao": "MB", "avaliacaodescricao": "Muito Bom", "positiva": true, "guidutente": "  ", "ativo": true},
+    {"idavaliacao": 9002, "idmatriculadisciplina": 101, "idtipoavaliacao": 2, "data": "2025-11-28", "avaliacao": "B", "avaliacaodescricao": "Bom", "positiva": true, "guidutente": "0EA4F2C1-88B0-4A11-9C0E-1D2B3C4D5E6F", "ativo": true},
+    {"idavaliacao": 9003, "idmatriculadisciplina": 101, "idtipoavaliacao": 3, "data": "2026-02-20", "avaliacao": "S", "avaliacaodescricao": "Suficiente", "positiva": true},
+    {"idavaliacao": 9004, "idmatriculadisciplina": 102, "idtipoavaliacao": 1, "data": "2025-10-03", "avaliacao": "I", "avaliacaodescricao": "Insuficiente", "positiva": false},
+    {"idavaliacao": 9005, "idmatriculadisciplina": 102, "idtipoavaliacao": 2, "data": "2025-11-28", "alinea": "A", "alineadescricao": "Nao resonantada", "positiva": false},
+    {"idavaliacao": 9006, "idmatriculadisciplina": 103, "idtipoavaliacao": 3, "data": "2026-02-20", "avaliacao": "NS", "avaliacaodescricao": "Nao Suficiente", "positiva": false},
+    {"idavaliacao": 9007, "idmatriculadisciplina": 103, "idtipoavaliacao": 1, "data": "2025-10-03", "avaliacao": null, "sintesedescritiva": "Sem avaliacao escrita", "ativo": false},
+    {"idavaliacao": 9008, "idmatriculadisciplina": 999, "idtipoavaliacao": 1, "data": "2025-10-03", "avaliacao": "MB"},
+    {"idavaliacao": 9009, "idmatriculadisciplina": 104, "idtipoavaliacao": 42, "data": "2025-10-03", "avaliacao": "MB"}
+  ],
+  "avaliacaofinal": "[{\"idmatricula\": 555, \"descricaorfa\": \"Transita\", \"positivorfa\": true, \"descricaorfc\": \"Positiva\", \"positivorfc\": true}]"
+}

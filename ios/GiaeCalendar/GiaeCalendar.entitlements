@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Intentionally minimal.
+
+	  The Keychain refuses SecItemAdd (-34018, errSecMissingEntitlement) unless the
+	  app carries an application identifier, so the app must be signed even for
+	  simulator builds. XcodeGen is configured with an ad-hoc identity ("-") and
+	  CODE_SIGN_INJECT_BASE_ENTITLEMENTS, which injects
+	  application-identifier = FAKETEAMID.<bundle id> into the binary's
+	  __entitlements section.
+
+	  No keychain-access-groups is declared: the store never sets
+	  kSecAttrAccessGroup, so items land in the app's own default group, which is
+	  derived from that identifier. $(AppIdentifierPrefix) does not expand under
+	  ad-hoc signing, so naming the group here would only produce a dead value.
+	-->
+</dict>
+</plist>

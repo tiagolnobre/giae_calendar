@@ -7,6 +7,10 @@ module Api
     skip_before_action :authenticate_user!
     before_action :authenticate_api_user!
 
+    # Bearer-token API: sem cookies de sessão válidos para navegadores, o CSRF
+    # só bloquearia o POST /api/token de clientes (kiosk/painéis) — nada a proteger.
+    skip_forgery_protection
+
     rescue_from ActiveRecord::RecordNotFound do
       render json: { error: "Not found" }, status: :not_found
     end
