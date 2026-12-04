@@ -5,9 +5,8 @@ console_command = '/rails/bin/rails console'
 [build]
 
 [env]
-  # Run Solid Queue's supervisor, worker, dispatcher and scheduler as threads in
-  # one process instead of forking four. The supervisor restarts dead threads.
-  SOLID_QUEUE_SUPERVISOR_MODE = "async"
+  # Run Solid Queue inside Puma as async threads (one Ruby process total).
+  SOLID_QUEUE_IN_PUMA = "1"
 
 [deploy]
   release_command = "bin/release"
@@ -37,13 +36,6 @@ console_command = '/rails/bin/rails console'
   cpu_kind = 'shared'
   cpus = 1
   memory_mb = 1024
-
-[[processes]]
-  name = "web"
-  cmd = "bin/start"
-  auto_stop_machines = 'stop'
-  auto_start_machines = true
-  min_machines_running = 1
 
 [[mounts]]
   source = 'giae_data'
