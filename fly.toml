@@ -4,6 +4,11 @@ console_command = '/rails/bin/rails console'
 
 [build]
 
+[env]
+  # Run Solid Queue's supervisor, worker, dispatcher and scheduler as threads in
+  # one process instead of forking four. The supervisor restarts dead threads.
+  SOLID_QUEUE_SUPERVISOR_MODE = "async"
+
 [deploy]
   release_command = "bin/release"
 
