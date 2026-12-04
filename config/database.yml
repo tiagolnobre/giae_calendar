@@ -8,7 +8,7 @@ default: &default
     journal_mode: 'wal'
     synchronous: 'normal'
     temp_store: 'memory'
-    mmap_size: '30000000000'
+    mmap_size: '67108864'
     busy_timeout: 10000
 
 development:

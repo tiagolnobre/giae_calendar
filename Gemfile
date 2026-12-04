@@ -23,7 +23,7 @@ gem "jbuilder"
 gem "bcrypt", "~> 3.1.22"
 
 # Browser automation for GIAE scraping
-gem "ferrum"
+gem "ferrum", require: false
 gem "nokogiri"
 gem "holidays"
 
@@ -74,7 +74,7 @@ end
 
 gem "dockerfile-rails", ">= 1.7", group: :development
 
-gem "litestream", "~> 0.14.0"
+gem "litestream", "~> 0.14.0", require: false
 
 gem "solid_queue"
 
