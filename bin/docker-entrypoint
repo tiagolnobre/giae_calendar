@@ -27,5 +27,11 @@ echo "=== Starting Rails Application ==="
 # even when fly rolling update doesn't restart the machine)
 ./bin/rails db:migrate:primary
 
-# Solid Queue is started by bin/start on Fly; starting it here too creates a duplicate worker.
+# Start Solid Queue worker in background.
+# Fly runs this image's CMD (`bin/rails server`), not bin/start, so the worker must start here.
+if [ "$RAILS_ENV" = "production" ]; then
+  echo "Starting Solid Queue..."
+  bundle exec rake solid_queue:start &
+fi
+
 exec "${@}"
