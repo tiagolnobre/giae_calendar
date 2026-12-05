@@ -30,12 +30,14 @@ class CalendarsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should navigate to previous month" do
-    get calendar_path(month: Date.today.month - 1, year: Date.today.year)
+    prev_month = Date.today.prev_month
+    get calendar_path(month: prev_month.month, year: prev_month.year)
     assert_response :success
   end
 
   test "should navigate to next month" do
-    get calendar_path(month: Date.today.month + 1, year: Date.today.year)
+    next_month = Date.today.next_month
+    get calendar_path(month: next_month.month, year: next_month.year)
     assert_response :success
   end
 
@@ -267,7 +269,8 @@ class CalendarsControllerTest < ActionDispatch::IntegrationTest
 
   def first_weekday_of_current_month
     day = Date.today.beginning_of_month
-    day += 1 until !day.saturday? && !day.sunday?
+    # the calendar view hides weekends and Portuguese holidays (e.g. Dec 1), so skip both
+    day += 1 until !day.saturday? && !day.sunday? && Holidays.on(day, :pt).empty?
     day
   end
 end
