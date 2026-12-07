@@ -270,7 +270,11 @@ class CalendarsControllerTest < ActionDispatch::IntegrationTest
   def first_weekday_of_current_month
     day = Date.today.beginning_of_month
     # the calendar view hides weekends and Portuguese holidays (e.g. Dec 1), so skip both
-    day += 1 until !day.saturday? && !day.sunday? && Holidays.on(day, :pt).empty?
+    end_of_month = Date.today.end_of_month
+    while day.saturday? || day.sunday? || Holidays.on(day, :pt).any?
+      day += 1
+      raise "no non-holiday weekday in current month" if day > end_of_month
+    end
     day
   end
 end
